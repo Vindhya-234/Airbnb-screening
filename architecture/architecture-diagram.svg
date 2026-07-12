@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1000" viewBox="0 0 1480 1000" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#555"/>
+    </marker>
+    <marker id="arrp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c2185b"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#fff; stroke:#444; stroke-width:1.5; rx:10; }
+    .zone { fill:none; stroke:#bbb; stroke-width:1.2; stroke-dasharray:6 5; rx:14; }
+    .zl { font-size:13px; fill:#888; font-weight:bold; letter-spacing:1px; }
+    .t { font-size:15px; font-weight:bold; fill:#222; }
+    .s { font-size:12px; fill:#666; }
+    .edge { stroke:#555; stroke-width:1.6; fill:none; marker-end:url(#arr); }
+    .async { stroke:#c2185b; stroke-width:1.6; fill:none; stroke-dasharray:7 5; marker-end:url(#arrp); }
+    .el { font-size:11.5px; fill:#555; }
+    .ela { font-size:11.5px; fill:#c2185b; }
+  </style>
+
+  <text x="40" y="42" font-size="24" font-weight="bold" fill="#222">Vacation-Rental Marketplace — Production Architecture</text>
+  <text x="40" y="66" class="s">Scaling strategy across frontend, backend, storage, search, and deployment · solid = synchronous request · dashed = asynchronous event</text>
+
+  <!-- CLIENTS -->
+  <rect x="40" y="100" width="200" height="190" class="zone"/>
+  <text x="52" y="122" class="zl">CLIENTS</text>
+  <rect x="60" y="140" width="160" height="56" class="box" rx="10"/>
+  <text x="74" y="164" class="t">Web (Next.js)</text><text x="74" y="182" class="s">Desktop / mobile web</text>
+  <rect x="60" y="212" width="160" height="56" class="box" rx="10"/>
+  <text x="74" y="236" class="t">Mobile apps</text><text x="74" y="254" class="s">iOS / Android</text>
+
+  <!-- EDGE -->
+  <rect x="290" y="100" width="230" height="330" class="zone"/>
+  <text x="302" y="122" class="zl">GLOBAL EDGE</text>
+  <rect x="310" y="140" width="190" height="62" class="box" rx="10"/>
+  <text x="324" y="164" class="t">CDN (CloudFront)</text><text x="324" y="182" class="s">Static assets, images,</text><text x="324" y="196" class="s">cached SSR pages</text>
+  <rect x="310" y="222" width="190" height="56" class="box" rx="10"/>
+  <text x="324" y="246" class="t">WAF + DDoS</text><text x="324" y="264" class="s">Rate limiting, bot rules</text>
+  <rect x="310" y="298" width="190" height="62" class="box" rx="10"/>
+  <text x="324" y="322" class="t">Frontend SSR/ISR</text><text x="324" y="340" class="s">Next.js on Vercel edge,</text><text x="324" y="354" class="s">listing pages ISR-cached</text>
+  <rect x="310" y="374" width="190" height="40" class="box" rx="10"/>
+  <text x="324" y="399" class="t" font-size="14">Image resize @ edge</text>
+
+  <!-- API LAYER -->
+  <rect x="570" y="100" width="220" height="330" class="zone"/>
+  <text x="582" y="122" class="zl">API LAYER</text>
+  <rect x="590" y="140" width="180" height="66" class="box" rx="10"/>
+  <text x="604" y="164" class="t">API Gateway / BFF</text><text x="604" y="182" class="s">GraphQL + REST, authn,</text><text x="604" y="196" class="s">request shaping</text>
+  <rect x="590" y="226" width="180" height="56" class="box" rx="10"/>
+  <text x="604" y="250" class="t">Auth service</text><text x="604" y="268" class="s">OAuth2 / JWT, sessions</text>
+  <rect x="590" y="302" width="180" height="56" class="box" rx="10"/>
+  <text x="604" y="326" class="t">Redis cluster</text><text x="604" y="344" class="s">Sessions, hot listings,</text>
+  <text x="604" y="358" class="s">availability cache</text>
+
+  <!-- SERVICES -->
+  <rect x="840" y="100" width="260" height="560" class="zone"/>
+  <text x="852" y="122" class="zl">DOMAIN SERVICES (K8s, autoscaled)</text>
+  <rect x="860" y="140" width="220" height="52" class="box" rx="10"/>
+  <text x="874" y="162" class="t">Listing service</text><text x="874" y="180" class="s">CRUD, pricing, photos meta</text>
+  <rect x="860" y="206" width="220" height="52" class="box" rx="10"/>
+  <text x="874" y="228" class="t">Search service</text><text x="874" y="246" class="s">Geo + facet queries</text>
+  <rect x="860" y="272" width="220" height="52" class="box" rx="10"/>
+  <text x="874" y="294" class="t">Booking service</text><text x="874" y="312" class="s">Availability locks (saga)</text>
+  <rect x="860" y="338" width="220" height="52" class="box" rx="10"/>
+  <text x="874" y="360" class="t">Payment service</text><text x="874" y="378" class="s">Stripe/Adyen, ledger, payouts</text>
+  <rect x="860" y="404" width="220" height="52" class="box" rx="10"/>
+  <text x="874" y="426" class="t">Review service</text><text x="874" y="444" class="s">Ratings, moderation</text>
+  <rect x="860" y="470" width="220" height="52" class="box" rx="10"/>
+  <text x="874" y="492" class="t">Notification service</text><text x="874" y="510" class="s">Email / push / SMS</text>
+  <rect x="860" y="536" width="220" height="52" class="box" rx="10"/>
+  <text x="874" y="558" class="t">Media service</text><text x="874" y="576" class="s">Upload, virus scan, variants</text>
+
+  <!-- DATA -->
+  <rect x="1150" y="100" width="290" height="560" class="zone"/>
+  <text x="1162" y="122" class="zl">DATA &amp; STORAGE</text>
+  <rect x="1170" y="140" width="250" height="66" class="box" rx="10"/>
+  <text x="1184" y="164" class="t">PostgreSQL (primary)</text><text x="1184" y="182" class="s">Listings, users, bookings ·</text><text x="1184" y="196" class="s">read replicas + PgBouncer</text>
+  <rect x="1170" y="226" width="250" height="56" class="box" rx="10"/>
+  <text x="1184" y="250" class="t">OpenSearch cluster</text><text x="1184" y="268" class="s">Geo search, facets, typeahead</text>
+  <rect x="1170" y="302" width="250" height="56" class="box" rx="10"/>
+  <text x="1184" y="326" class="t">S3 object storage</text><text x="1184" y="344" class="s">Photo originals + variants</text>
+  <rect x="1170" y="378" width="250" height="56" class="box" rx="10"/>
+  <text x="1184" y="402" class="t">Kafka event bus</text><text x="1184" y="420" class="s">booking.*, listing.*, payment.*</text>
+  <rect x="1170" y="454" width="250" height="56" class="box" rx="10"/>
+  <text x="1184" y="478" class="t">Data warehouse</text><text x="1184" y="496" class="s">Snowflake/BigQuery, analytics</text>
+  <rect x="1170" y="530" width="250" height="56" class="box" rx="10"/>
+  <text x="1184" y="554" class="t">Ledger DB</text><text x="1184" y="572" class="s">Double-entry payments record</text>
+
+  <!-- PLATFORM -->
+  <rect x="290" y="700" width="1150" height="130" class="zone"/>
+  <text x="302" y="722" class="zl">PLATFORM: DEPLOYMENT &amp; OBSERVABILITY</text>
+  <rect x="310" y="740" width="250" height="66" class="box" rx="10"/>
+  <text x="324" y="764" class="t">CI/CD</text><text x="324" y="782" class="s">GitHub Actions → canary deploys,</text><text x="324" y="796" class="s">feature flags, auto-rollback</text>
+  <rect x="590" y="740" width="250" height="66" class="box" rx="10"/>
+  <text x="604" y="764" class="t">Kubernetes (EKS)</text><text x="604" y="782" class="s">HPA on CPU/RPS, multi-AZ,</text><text x="604" y="796" class="s">service mesh (mTLS)</text>
+  <rect x="870" y="740" width="250" height="66" class="box" rx="10"/>
+  <text x="884" y="764" class="t">Observability</text><text x="884" y="782" class="s">Prometheus + Grafana, OTel</text><text x="884" y="796" class="s">tracing, Sentry, PagerDuty</text>
+  <rect x="1150" y="740" width="270" height="66" class="box" rx="10"/>
+  <text x="1164" y="764" class="t">Secrets &amp; config</text><text x="1164" y="782" class="s">Vault / SSM, per-env config,</text><text x="1164" y="796" class="s">least-privilege IAM</text>
+
+  <!-- EDGES sync -->
+  <path class="edge" d="M220 168 H310"/>
+  <path class="edge" d="M220 240 C260 240 260 250 310 250"/>
+  <path class="edge" d="M405 202 V222"/>
+  <path class="edge" d="M405 278 V298"/>
+  <path class="edge" d="M500 329 C545 329 545 173 590 173"/>
+  <text x="508" y="240" class="el">API calls</text>
+  <path class="edge" d="M680 206 V226"/>
+  <path class="edge" d="M680 282 V302"/>
+  <path class="edge" d="M770 166 H860"/>
+  <path class="edge" d="M770 173 C815 173 815 232 860 232"/>
+  <path class="edge" d="M770 180 C815 180 815 298 860 298"/>
+  <path class="edge" d="M770 187 C815 187 815 364 860 364"/>
+  <path class="edge" d="M770 194 C815 194 815 430 860 430"/>
+  <path class="edge" d="M1080 166 H1170"/>
+  <path class="edge" d="M1080 232 C1125 232 1125 254 1170 254"/>
+  <path class="edge" d="M1080 298 C1125 298 1125 180 1170 180"/>
+  <path class="edge" d="M1080 364 C1125 364 1125 558 1170 558"/>
+  <path class="edge" d="M1080 562 C1125 562 1125 330 1170 330"/>
+
+  <!-- EDGES async -->
+  <path class="async" d="M1080 306 C1140 306 1140 392 1170 392"/>
+  <text x="1088" y="388" class="ela">publish events</text>
+  <path class="async" d="M1080 372 C1135 372 1135 402 1170 402"/>
+  <path class="async" d="M1230 378 V282"/>
+  <text x="1236" y="334" class="ela">index updates</text>
+  <path class="async" d="M1170 420 C1120 428 1112 460 1080 484"/>
+  <text x="1058" y="466" class="ela" text-anchor="end">events → notify</text>
+  <path class="async" d="M1295 434 V454"/>
+  <text x="1302" y="448" class="ela">stream to DWH</text>
+
+  <!-- media flow -->
+  <path class="edge" d="M405 414 C405 560 620 562 860 562" opacity="0.85"/>
+  <text x="560" y="548" class="el">signed upload / resized fetch</text>
+
+  <text x="40" y="960" class="s">Scaling notes: listing pages are ISR-cached at the edge and invalidated on listing-update events · search reads hit OpenSearch, never Postgres ·</text>
+  <text x="40" y="978" class="s">booking uses row-level availability locks + saga compensation with Payments · all services stateless behind HPA; state lives in Postgres/Redis/S3/Kafka.</text>
+</svg>
